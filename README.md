@@ -57,3 +57,6 @@ require("nothing").setup({
 
 ## License
 MIT License
+
+## Other Schemes
+* [T-b-t-nchos/Aquavium](https://github.com/T-b-t-nchos/Aquavium.nvim) - Aquarium color scheme on Neovim. Designed for use with a transparent terminal background.

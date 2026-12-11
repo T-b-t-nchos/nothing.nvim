@@ -55,3 +55,6 @@ require("nothing").setup({
 
 ## ライセンス
 MIT License
+
+## その他のカラースキーム
+* [T-b-t-nchos/Aquavium](https://github.com/T-b-t-nchos/Aquavium.nvim) - 透過背景のターミナル向けにデザインされた水族館風Neovimカラースキーム。
