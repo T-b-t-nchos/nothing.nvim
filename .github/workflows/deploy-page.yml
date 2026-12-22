@@ -1,0 +1,40 @@
+name: 🌐 | Deploy website
+
+on:
+    push:
+        paths:
+            - "web/**"
+            - ".github/workflows/**"
+
+    workflow_dispatch:
+
+permissions:
+    contents: read
+    pages: write
+    id-token: write
+    deployments: write
+
+jobs:
+    cf-pages:
+        runs-on: ubuntu-latest
+
+        steps:
+            - uses: actions/checkout@v7
+
+            - name: Deploy Production
+              if: github.ref == 'refs/heads/main'
+              uses: cloudflare/wrangler-action@v4
+              with:
+                  apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+                  accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+                  gitHubToken: ${{ secrets.GITHUB_TOKEN }}
+                  command: pages deploy web --project-name=nothing-nvim --branch=main
+
+            - name: Deploy Preview
+              if: github.ref != 'refs/heads/main'
+              uses: cloudflare/wrangler-action@v4
+              with:
+                  apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+                  accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+                  gitHubToken: ${{ secrets.GITHUB_TOKEN }}
+                  command: pages deploy web --project-name=nothing-nvim --branch=${{ github.ref_name }}
